@@ -7,6 +7,9 @@ List all feature groups in Eclipse plugin repository.
 .. code-block:: console
 
    $ /usr/local/bin/eclipse -clean -purgeHistory -nosplash -consolelog \
+         -application org.eclipse.equinox.p2.director -help
+
+   $ /usr/local/bin/eclipse -clean -purgeHistory -nosplash -consolelog \
          -application org.eclipse.equinox.p2.director -repository https://aws.amazon.com/eclipse -list \
         | grep 'feature.group' | cut -d'=' -f 1 | sort | uniq
 
@@ -16,7 +19,9 @@ Install features; there must not be any whitespace between the comma separated l
 
    $ /usr/local/bin/eclipse -clean -purgeHistory -nosplash -consolelog \
        -application org.eclipse.equinox.p2.director \
-       -repository https://aws.amazon.com/eclipse,http://download.eclipse.org/eclipse/updates/4.5,http://download.eclipse.org/releases/mars \
+       -repository https://aws.amazon.com/eclipse,\
+   http://download.eclipse.org/eclipse/updates/4.5,
+   http://download.eclipse.org/releases/mars \
    -installIUs \
    com.amazonaws.eclipse.cloudformation.feature.feature.group,\
    com.amazonaws.eclipse.codedeploy.feature.feature.group,\
